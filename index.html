@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Модельное агентство</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+}
+.model {
+    width: 200px;
+    border: 2px solid #555;
+    padding: 10px;
+    margin: 10px;
+    display: inline-block;
+    text-align: center;
+    background: white;
+}
+.model img {
+    width: 180px;
+    height: 240px;
+}
+.active {
+    border-color: red;
+}
+</style>
+
+<script>
+function selectModel(el) {
+    let models = document.getElementsByClassName("model");
+    for (let i = 0; i < models.length; i++) {
+        models[i].classList.remove("active");
+    }
+    el.classList.add("active");
+    document.getElementById("info").innerHTML =
+        "Вы выбрали модель: <b>" + el.dataset.name + "</b>";
+}
+
+function changeText(el) {
+    el.style.color = "red";
+    el.style.fontStyle = "italic";
+}
+
+function resetText(el) {
+    el.style.color = "black";
+    el.style.fontStyle = "normal";
+}
+</script>
+</head>
+
+<body>
+
+<h2 onmousedown="changeText(this)"
+    onmouseup="resetText(this)">
+Модельное агентство «Star Models»
+</h2>
+
+<div class="model" data-name="Анна" onclick="selectModel(this)">
+    <img src="model1.jpg"
+         onmouseover="this.style.opacity=0.6"
+         onmouseout="this.style.opacity=1">
+    <p>Анна, 18 лет</p>
+</div>
+
+<div class="model" data-name="Мария" onclick="selectModel(this)">
+    <img src="model2.jpg"
+         onmouseover="this.style.opacity=0.6"
+         onmouseout="this.style.opacity=1">
+    <p>Мария, 20 лет</p>
+</div>
+
+<div class="model" data-name="Екатерина" onclick="selectModel(this)">
+    <img src="model3.jpg"
+         onmouseover="this.style.opacity=0.6"
+         onmouseout="this.style.opacity=1">
+    <p>Екатерина, 22 года</p>
+</div>
+
+<h3 id="info">Выберите модель</h3>
+
+</body>
+</html>
